@@ -5,7 +5,7 @@ LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=bec6c770e9d50644a2ea05109ea4fbfc"
 
 SRC_URI = "git://github.com/HexaMetricLabs/hexametric-core.git;protocol=https;branch=main;tag=v${PV}"
-SRCREV = "917e7015b2b41b06b585cf5fb336a9e025c1e2f1"
+SRCREV = "57d03cab0e7c64fd8732d5b0b241808b453de7af"
 
 # Set by each recipe: the CMake install component with its files
 HEXAMETRIC_COMPONENT ?= "app"
