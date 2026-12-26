@@ -1,0 +1,22 @@
+# X11 image with hexametric-gui and hexametric-cli
+header:
+  version: 14
+  includes:
+    - kas/hexametric.yml
+
+target: hexametric-gui-image
+
+repos:
+  meta-openembedded:
+    url: https://git.openembedded.org/meta-openembedded
+    branch: wrynose
+    layers:
+      meta-oe:
+  meta-qt5:
+    url: https://github.com/meta-qt5/meta-qt5
+    branch: wrynose
+
+local_conf_header:
+  gui: |
+    # Without fontconfig Qt doesn't find the installed fonts
+    PACKAGECONFIG_FONTS:pn-qtbase = "fontconfig"
