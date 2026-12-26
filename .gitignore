@@ -1,0 +1,6 @@
+/build/
+/bitbake/
+/openembedded-core/
+/meta-openembedded/
+/meta-qt5/
+/meta-yocto/

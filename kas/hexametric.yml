@@ -1,0 +1,35 @@
+# Console image with hexametric-cli
+header:
+  version: 14
+
+distro: poky
+machine: qemux86-64
+target: hexametric-image
+
+repos:
+  meta-hexametric:
+  bitbake:
+    url: https://git.openembedded.org/bitbake
+    branch: "2.18"
+    layers:
+      .: disabled
+  openembedded-core:
+    url: https://git.openembedded.org/openembedded-core
+    branch: wrynose
+    layers:
+      meta:
+  meta-yocto:
+    url: https://git.yoctoproject.org/meta-yocto
+    branch: wrynose
+    layers:
+      meta-poky:
+
+local_conf_header:
+  # For development only: root can log in over SSH without a password
+  development: |
+    EXTRA_IMAGE_FEATURES += "ssh-server-dropbear allow-empty-password allow-root-login empty-root-password"
+  test: |
+    IMAGE_CLASSES += "testimage"
+    TEST_SUITES = "ping ssh hexametric"
+    # User-mode networking, so QEMU needs no root permissions
+    TEST_RUNQEMUPARAMS = "slirp"
